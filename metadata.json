@@ -1,0 +1,6 @@
+{
+  "name": "TARA NOTE",
+  "description": "اکوسیستم جامع آموزش موسیقی، نت‌خوانی، تربیت شنوایی، ریتم و ارزیابی پیشرفت",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": []
+}

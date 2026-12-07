@@ -1,0 +1,369 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Learner profile, instrument focus, notation preference, and practice metrics.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "instrument": {
+          "type": "string",
+          "enum": ["piano", "guitar", "violin", "vocal", "wind", "general"]
+        },
+        "skillLevel": {
+          "type": "string",
+          "enum": ["beginner", "intermediate", "advanced"]
+        },
+        "preferredClef": {
+          "type": "string",
+          "enum": ["treble", "bass", "grand"]
+        },
+        "notationSystem": {
+          "type": "string",
+          "enum": ["solfege", "letter", "both"]
+        },
+        "dailyGoalMinutes": {
+          "type": "integer"
+        },
+        "referencePitchHz": {
+          "type": "number"
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["light", "dark"]
+        },
+        "xp": {
+          "type": "integer"
+        },
+        "streakDays": {
+          "type": "integer"
+        },
+        "lastPracticeDate": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "instrument",
+        "skillLevel",
+        "preferredClef",
+        "notationSystem",
+        "dailyGoalMinutes",
+        "referencePitchHz",
+        "theme",
+        "xp",
+        "streakDays",
+        "lastPracticeDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PrivateContact": {
+      "title": "PrivateContact",
+      "description": "Isolated PII document storing user email strictly for owner access.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "LessonProgress": {
+      "title": "LessonProgress",
+      "description": "Tracks user completion and mastery score per structured curriculum lesson.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "lessonId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "moduleId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["in_progress", "completed"]
+        },
+        "masteryScore": {
+          "type": "integer"
+        },
+        "completedSteps": {
+          "type": "integer"
+        },
+        "totalSteps": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "lessonId",
+        "moduleId",
+        "status",
+        "masteryScore",
+        "completedSteps",
+        "totalSteps",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PracticeSession": {
+      "title": "PracticeSession",
+      "description": "Immutable log of a completed sight-reading, ear-training, instrument pitch, rhythm, or mistake-drill session.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["sight_reading", "ear_training", "instrument_tuner", "rhythm", "mistake_drill"]
+        },
+        "clef": {
+          "type": "string",
+          "enum": ["treble", "bass", "grand", "rhythm", "pitch"]
+        },
+        "durationSeconds": {
+          "type": "integer"
+        },
+        "totalAttempts": {
+          "type": "integer"
+        },
+        "correctAttempts": {
+          "type": "integer"
+        },
+        "accuracy": {
+          "type": "number"
+        },
+        "avgResponseMs": {
+          "type": "integer"
+        },
+        "avgTimingOffsetMs": {
+          "type": "integer"
+        },
+        "xpEarned": {
+          "type": "integer"
+        },
+        "weakNotes": {
+          "type": "array",
+          "description": "Bounded up to 12 missed note/interval keys."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "mode",
+        "clef",
+        "durationSeconds",
+        "totalAttempts",
+        "correctAttempts",
+        "accuracy",
+        "avgResponseMs",
+        "avgTimingOffsetMs",
+        "xpEarned",
+        "weakNotes",
+        "createdAt"
+      ]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Immutable record of a graded music theory, notation, ear, or rhythm assessment.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["notes", "intervals", "chords", "rhythm", "theory", "comprehensive"]
+        },
+        "level": {
+          "type": "string",
+          "enum": ["beginner", "intermediate", "advanced"]
+        },
+        "totalQuestions": {
+          "type": "integer"
+        },
+        "correctCount": {
+          "type": "integer"
+        },
+        "scorePercent": {
+          "type": "integer"
+        },
+        "durationSeconds": {
+          "type": "integer"
+        },
+        "missedTopics": {
+          "type": "array",
+          "description": "Bounded up to 20 missed topic labels."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "category",
+        "level",
+        "totalQuestions",
+        "correctCount",
+        "scorePercent",
+        "durationSeconds",
+        "missedTopics",
+        "createdAt"
+      ]
+    },
+    "MistakeItem": {
+      "title": "MistakeItem",
+      "description": "Persistent mistake queue item for targeted remediation drills.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "itemType": {
+          "type": "string",
+          "enum": ["note", "interval", "chord", "rhythm", "theory"]
+        },
+        "targetKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "clef": {
+          "type": "string",
+          "enum": ["treble", "bass", "grand", "rhythm", "theory"]
+        },
+        "errorCount": {
+          "type": "integer"
+        },
+        "resolvedCount": {
+          "type": "integer"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "resolved"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "itemType",
+        "targetKey",
+        "label",
+        "clef",
+        "errorCount",
+        "resolvedCount",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Learner profile and cumulative musical metrics."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/PrivateContact" },
+      "description": "Isolated PII contact record (docId: contact)."
+    },
+    "/users/{userId}/lessonProgress/{lessonId}": {
+      "schema": { "$ref": "#/entities/LessonProgress" },
+      "description": "Structured curriculum lesson completion and mastery tracking."
+    },
+    "/users/{userId}/practiceSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/PracticeSession" },
+      "description": "Immutable practice telemetry logs."
+    },
+    "/users/{userId}/quizAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/QuizAttempt" },
+      "description": "Immutable theory and assessment attempt logs."
+    },
+    "/users/{userId}/mistakeItems/{mistakeId}": {
+      "schema": { "$ref": "#/entities/MistakeItem" },
+      "description": "Targeted mistake remediation queue."
+    }
+  }
+}
